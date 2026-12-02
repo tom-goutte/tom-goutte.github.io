@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Goutte – Portfolio</title>
+<meta name="description" content="Portfolio de Tom Goutte, étudiant en Bachelor aéronautique et spatial à l'IPSA Lyon, spécialisation Drones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11141b);--soft:light-dark(#f4f5f4,#181c25);--ink:light-dark(#1b2030,#e8eaef);
+--mute:light-dark(#5d6372,#9ea4b1);--line:light-dark(#e3e5e4,#2a303d);--acc:light-dark(#2e3446,#c9cfdb);--sage:#8a9490}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--sage)}
+a:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:2px}
+.page{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:clamp(32px,5vw,80px);padding:0 max(5vw,20px)}
+aside{position:sticky;top:0;align-self:start;padding:56px 0 40px;height:100vh;display:flex;flex-direction:column}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;background:var(--soft)}
+aside h1{font-size:30px;margin:22px 0 6px}
+aside .role{color:var(--mute);margin:0 0 22px;font-size:15.5px}
+aside nav{display:flex;flex-direction:column;gap:2px;margin:6px 0 28px;border-left:1px solid var(--line)}
+aside nav a{text-decoration:none;padding:6px 0 6px 14px;color:var(--mute);font-size:15px;margin-left:-1px;border-left:1px solid transparent}
+aside nav a:hover{color:var(--ink);border-left-color:var(--ink)}
+.contact{font-size:15px;display:grid;gap:4px;margin-top:auto}
+.contact span{color:var(--mute)}
+main{padding:56px 0 64px}
+section{padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid var(--line)}
+section:last-of-type{border:0;margin-bottom:0}
+h2{font-size:24px;margin-bottom:24px}
+.lead{font-size:clamp(19px,2vw,22px);line-height:1.55;max-width:34em;margin:0 0 18px}
+.lead + p{color:var(--mute);max-width:40em;margin:0}
+.dispo{margin-top:26px;padding:16px 18px;background:var(--soft);border-radius:8px;max-width:40em;font-size:15.5px}
+.dispo b{font-weight:600}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.meta{font-size:14px;color:var(--mute);margin-bottom:6px}
+.proj h3{font-size:21px;margin-bottom:10px}
+.proj p{margin:0 0 10px;max-width:38em}
+.proj ul{margin:0 0 12px;padding-left:18px;max-width:38em}
+.proj li{margin:3px 0}
+.outils{font-size:14.5px;color:var(--mute);margin:0}
+.outils b{color:var(--ink);font-weight:500}
+.proj.ph{grid-template-columns:minmax(0,1fr) 340px}
+.shot{margin:0}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--soft)}
+.shot figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+.draw{background:var(--soft);border-radius:8px;aspect-ratio:1;display:grid;place-items:center;padding:18px}
+.draw svg{width:100%;height:100%;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.draw text{fill:var(--mute);stroke:none;font:11px Inter,sans-serif}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl time{color:var(--mute);font-size:15px;white-space:nowrap}
+.tl b{font-weight:600;display:block}
+.tl small{color:var(--mute);font-size:15px;display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+.cols h3{font-size:15px;font-family:Inter;font-weight:600;margin-bottom:6px}
+.cols p{margin:0;color:var(--mute)}
+footer{color:var(--mute);font-size:13.5px;padding-top:8px}
+@media(max-width:900px){
+.page{grid-template-columns:minmax(0,1fr);gap:0}
+aside{position:static;height:auto;padding:40px 0 8px}
+aside nav{flex-direction:row;flex-wrap:wrap;border:0;gap:4px 18px;margin:0 0 18px}
+aside nav a{padding:6px 0;border:0;margin:0}
+.contact{margin:0}
+main{padding-top:32px}
+}
+@media(max-width:1060px) and (min-width:901px){.proj.ph{grid-template-columns:minmax(0,1fr) 260px}}
+@media(max-width:620px){.proj,.proj.ph{grid-template-columns:minmax(0,1fr)}.draw{max-width:260px;order:-1}.shot{order:-1}.cols{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<div class="page">
+<aside>
+<img class="photo" src="data:image/jpeg;base64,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" alt="Photo de Tom Goutte">
+<h1>Tom Goutte</h1>
+<p class="role">Étudiant en Bachelor aéronautique et spatial à l'IPSA Lyon, spécialisation Drones</p>
+<nav aria-label="Sections">
+<a href="#profil">Profil</a>
+<a href="#projets">Projets</a>
+<a href="#parcours">Parcours</a>
+<a href="#competences">Compétences</a>
+</nav>
+<div class="contact">
+<a href="mailto:tom.goutte03@gmail.com">tom.goutte03@gmail.com</a>
+<span>06 82 61 08 34</span>
+<a href="https://www.linkedin.com/in/tom-goutte">linkedin.com/in/tom-goutte</a>
+<span>Lyon</span>
+</div>
+</aside>
+<main>
+<section id="profil">
+<p class="lead">Je suis en 2e année de Bachelor à l'IPSA Lyon, en spécialisation Drones. J'ai obtenu le BIA et je suis en formation pour la licence de pilote privé (PPL).</p>
+<p>Je réunis ici les projets sur lesquels je travaille, à l'école et de mon côté : conception de drone, électronique embarquée sur Arduino, programmation en Python. Je veux devenir pilote de ligne ou travailler au plus près des opérations aériennes.</p>
+<div class="dispo"><b>Recherche :</b> stage de 12 à 16 semaines à partir d'avril 2027, puis alternance à partir de septembre 2027 (2 semaines à l'école, 2 semaines en entreprise), dans l'aéronautique, le spatial ou les drones.</div>
+</section>
+<section id="projets">
+<h2>Projets</h2>
+<!-- Pour ajouter un projet : copier un bloc article (classe proj) et changer le texte. -->
+<article class="proj ph">
+<div>
+<div class="meta">Projet personnel · 2026 · en cours</div>
+<h3>TR-4, drone de transport médical</h3>
+<p>L'idée : un drone à décollage vertical capable d'aller le plus loin possible pour livrer du matériel médical sur toute une région.</p>
+<ul>
+<li>J'ai comparé plusieurs architectures : multirotor, quadplane, puis quadrirotor entièrement basculant.</li>
+<li>J'ai retenu un tiltrotor à deux nacelles avant basculantes et deux moteurs arrière fixes, coupés en croisière.</li>
+<li>Je travaille maintenant à rendre la conception plus réalisable sans changer la forme générale.</li>
+</ul>
+<p class="outils"><b>Notions :</b> architectures VTOL, mécanique du vol, propulsion électrique</p>
+</div>
+<figure class="shot"><img src="c082a7ae-image.png" alt="Modélisation 3D du drone TR-4 en vol stationnaire avec un colis suspendu" loading="lazy"><figcaption>Modélisation 3D du TR-4</figcaption></figure>
+</article>
+<article class="proj ph">
+<div>
+<div class="meta">Projet IPSA · 2026</div>
+<h3>Mini-cockpit d'avion sur Arduino</h3>
+<p>Des instruments de bord simplifiés, réalisés avec une carte Arduino UNO et les capteurs du kit ELEGOO. Consigne : pas d'écran ni de bouton sur la maquette, tout s'affiche sur l'ordinateur.</p>
+<ul>
+<li>Horizon artificiel à partir d'une centrale inertielle (MPU-9250), radioaltimètre et petite station météo de bord.</li>
+<li>21 capteurs utilisés, avec des LED et des buzzers pour les alertes.</li>
+<li>Un mode « pilote automatique » signale sur le PC un changement de cap imprévu ou une alerte de température, et indique quoi faire.</li>
+</ul>
+<p class="outils"><b>Outils :</b> Arduino (C++), capteurs, liaison série avec le PC</p>
+</div>
+<figure class="shot"><img src="8e7076ff-image.jpg" alt="Montage Arduino UNO sur platine d'essai avec centrale inertielle, capteur ultrason et buzzers" loading="lazy"><figcaption>Le montage sur platine d'essai</figcaption></figure>
+</article>
+<article class="proj">
+<div>
+<div class="meta">Projet IPSA · 2026 · en binôme</div>
+<h3>NutriTrack, application web en Python</h3>
+<p>Application de suivi nutritionnel réalisée à deux pour le module « Python, extraction de données ». Elle fonctionne directement dans le navigateur, sans installation, et se lance depuis Python.</p>
+<ul>
+<li>Journal alimentaire avec calcul automatique des calories et des macronutriments, à partir d'une base de 30 aliments que l'on peut compléter.</li>
+<li>Objectif calorique personnalisé selon le profil, calculé avec la formule de Mifflin-St Jeor.</li>
+<li>Courbe de poids, répartition des macros et suivi de l'hydratation, avec des graphiques faits sans bibliothèque.</li>
+<li>Rapport écrit et soutenance orale du projet.</li>
+</ul>
+<p class="outils"><b>Outils :</b> Python, HTML / JavaScript, graphiques SVG, stockage local</p>
+</div>
+<div class="draw" aria-hidden="true">
+<svg viewBox="0 0 200 200">
+<rect x="22" y="38" width="156" height="118" rx="8"/>
+<path d="M22 58h156"/><circle cx="34" cy="48" r="2.5"/><circle cx="44" cy="48" r="2.5"/><circle cx="54" cy="48" r="2.5"/>
+<path d="M40 136v-22M62 136v-38M84 136v-28M106 136v-50M128 136v-34"/>
+<path d="M146 80h18M146 92h14M146 104h18" stroke-width="1"/>
+<text x="100" y="190" text-anchor="middle">tableau de bord</text>
+</svg>
+</div>
+</article>
+<article class="proj">
+<div>
+<div class="meta">Projet personnel · en cours</div>
+<h3>Poste de simulation de vol A320</h3>
+<p>Je monte un poste de simulation sur Microsoft Flight Simulator 2024, tourné vers l'avion de ligne, pour travailler les procédures en lien avec mon objectif de devenir pilote.</p>
+<ul>
+<li>Choix des composants et assemblage d'un PC dédié, avec un budget fixé à l'avance.</li>
+<li>Transformation d'un support de simulation existant en poste de pilotage.</li>
+</ul>
+<p class="outils"><b>Outils :</b> montage PC, MSFS 2024</p>
+</div>
+<div class="draw" aria-hidden="true">
+<svg viewBox="0 0 200 200">
+<path d="M30 60h140v52H30z"/><path d="M38 68h38v36H38zM82 68h36v36H82zM124 68h38v36h-38z" stroke-width="1"/>
+<path d="M100 112v30"/><path d="M72 142h56c4 0 6 3 5 7l-4 10H71l-4-10c-1-4 1-7 5-7z"/>
+<path d="M60 172h80"/>
+<text x="100" y="192" text-anchor="middle">poste de pilotage</text>
+</svg>
+</div>
+</article>
+</section>
+<section id="parcours">
+<h2>Parcours</h2>
+<ul class="tl">
+<li><time>2025 – 2028</time><div><b>Bachelor aéronautique et spatial, IPSA Lyon</b><small>Spécialisation Drones. Semestre d'échange à VSB-TUO (Ostrava, République tchèque) à partir de janvier 2027, cours en anglais.</small></div></li>
+<li><time>Juin – juil. 2026</time><div><b>Stage, magasinier et préparateur de commandes</b><small>Hydrex International, Amplepuis. Préparation et contrôle des commandes, gestion des stocks sous SAGE, déchargement de conteneurs.</small></div></li>
+<li><time>Étés 2023 – 2025</time><div><b>Agent de préparation automobile</b><small>Carrosserie des Granges, Thizy-les-Bourgs. Emploi saisonnier.</small></div></li>
+<li><time>2025</time><div><b>Baccalauréat général</b><small>Mathématiques, Physique-Chimie, SVT, option Sciences de l'ingénieur. Lycée Hippolyte Carnot, Roanne.</small></div></li>
+<li><time>Obtenu</time><div><b>BIA, Brevet d'initiation aéronautique</b><small>Aérodynamique, mécanique du vol, météorologie, navigation.</small></div></li>
+</ul>
+</section>
+<section id="competences">
+<h2>Compétences</h2>
+<div class="cols">
+<div><h3>Programmation et calcul</h3><p>Python (Spyder), MATLAB, Arduino (C++)</p></div>
+<div><h3>Logiciels</h3><p>Excel, Pack Office, SAGE</p></div>
+<div><h3>Aéronautique</h3><p>BIA, formation PPL en cours, mécanique du vol</p></div>
+<div><h3>Langues</h3><p>Anglais B2, espagnol A2</p></div>
+<div><h3>En dehors des cours</h3><p>Création de ma marque de vêtements, bénévole au comité des fêtes de Marnand</p></div>
+<div><h3>Permis</h3><p>Permis B</p></div>
+</div>
+</section>
+<footer>Tom Goutte · 2026</footer>
+</main>
+</div>
+</body>
+</html>
